@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+  <title>Luxo Chinácota</title>
+  <style>
+    /* Estilos generales */
+    body {
+      margin: 0;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      background-color: #0f1320;
+      color: #fff;
+      text-align: center;
+    }
+
+    /* Encabezado */
+    header {
+      background-color: #1c2230;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    header h1 {
+      color: #d633ff;
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: 1px;
+    }
+
+    .cart-btn {
+      background: #d633ff;
+      color: white;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .cart-btn:hover {
+      background: #b324cc;
+      transform: scale(1.05);
+    }
+
+    /* Títulos */
+    h2 {
+      color: #d633ff;
+      font-size: 24px;
+      margin: 30px 0 15px;
+    }
+
+    h3 {
+      color: #ffffff;
+      font-size: 22px;
+      margin: 20px 0 15px;
+    }
+
+    /* Carrusel 3D */
+    .carousel {
+      width: 100%;
+      height: 280px;
+      position: relative;
+      perspective: 1000px;
+      margin-top: 40px;
+    }
+
+    .carousel__container {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      transform-style: preserve-3d;
+      animation: rotate 20s infinite linear;
+    }
+
+    .carousel__item {
+      width: 160px;
+      height: 220px;
+      position: absolute;
+      top: 20px;
+      left: calc(50% - 80px);
+      background: #fff;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+      transition: transform 0.3s;
+    }
+
+    .carousel__item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .carousel__item:hover {
+      transform: scale(1.08);
+    }
+
+    @keyframes rotate {
+      from { transform: rotateY(0deg); }
+      to { transform: rotateY(360deg); }
+    }
+
+    /* Posiciones del carrusel */
+    .carousel__item:nth-child(1) { transform: rotateY(0deg) translateZ(350px); }
+    .carousel__item:nth-child(2) { transform: rotateY(60deg) translateZ(350px); }
+    .carousel__item:nth-child(3) { transform: rotateY(120deg) translateZ(350px); }
+    .carousel__item:nth-child(4) { transform: rotateY(180deg) translateZ(350px); }
+    .carousel__item:nth-child(5) { transform: rotateY(240deg) translateZ(350px); }
+    .carousel__item:nth-child(6) { transform: rotateY(300deg) translateZ(350px); }
+
+    /* Tarjeta de producto */
+    .card {
+      background: #1c2230;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+      display: inline-block;
+      width: 200px;
+      margin: 15px;
+      overflow: hidden;
+      transition: transform 0.3s;
+      text-decoration: none;
+      color: white;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .card h4 {
+      margin: 10px 0;
+      font-size: 18px;
+      color: #d633ff;
+    }
+
+    /* 📱 Diseño responsivo */
+    @media (max-width: 768px) {
+      header h1 { font-size: 20px; }
+      .cart-btn { padding: 10px 15px; font-size: 14px; }
+      h2 { font-size: 22px; }
+      h3 { font-size: 20px; }
+      .carousel { height: 240px; }
+      .carousel__item { width: 130px; height: 180px; left: calc(50% - 65px); }
+      .carousel__item:nth-child(1) { transform: rotateY(0deg) translateZ(280px); }
+      .carousel__item:nth-child(2) { transform: rotateY(60deg) translateZ(280px); }
+      .carousel__item:nth-child(3) { transform: rotateY(120deg) translateZ(280px); }
+      .carousel__item:nth-child(4) { transform: rotateY(180deg) translateZ(280px); }
+      .carousel__item:nth-child(5) { transform: rotateY(240deg) translateZ(280px); }
+      .carousel__item:nth-child(6) { transform: rotateY(300deg) translateZ(280px); }
+      .card { width: 160px; }
+    }
+
+    @media (max-width: 480px) {
+      header { flex-direction: column; gap: 10px; }
+      .carousel { height: 220px; }
+      .carousel__item { width: 110px; height: 160px; left: calc(50% - 55px); }
+      .carousel__item:nth-child(1) { transform: rotateY(0deg) translateZ(220px); }
+      .carousel__item:nth-child(2) { transform: rotateY(60deg) translateZ(220px); }
+      .carousel__item:nth-child(3) { transform: rotateY(120deg) translateZ(220px); }
+      .carousel__item:nth-child(4) { transform: rotateY(180deg) translateZ(220px); }
+      .carousel__item:nth-child(5) { transform: rotateY(240deg) translateZ(220px); }
+      .carousel__item:nth-child(6) { transform: rotateY(300deg) translateZ(220px); }
+      .card { width: 140px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Encabezado -->
+  <header>
+    <h1><img src="img/luxo_no_bg.png" alt="" height="50px"></h1>
+    <button class="cart-btn">🛒 Carrito (0)</button>
+  </header>
+
+  <!-- Productos destacados -->
+  <h2>Productos Destacados</h2>
+
+  <!-- Carrusel 3D -->
+  <div class="carousel">
+    <div class="carousel__container">
+      <div class="carousel__item"><img src="https://png.pngtree.com/png-vector/20230501/ourlarge/pngtree-sneakers-running-shoes-trendy-shoe-shapes-png-image_7078175.png"></div>
+      <div class="carousel__item"><img src="https://png.pngtree.com/png-vector/20240830/ourmid/pngtree-pair-tennis-shoes-women-clipart-png-image_13678815.png"></div>
+      <div class="carousel__item"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRv3lKRdEcl1n7AI44dzD9gxjTXygfTxTeTEg&s"></div>
+      <div class="carousel__item"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQH-48so9VfHYRg1GZoAJA0Idkx_00VhXrD1g&s"></div>
+      <div class="carousel__item"><img src="https://viniciuz.com.co/cdn/shop/files/1_49515066-c821-44d4-99f2-51b1bf050cbe.png?v=1750870562&width=1445"></div>
+      <div class="carousel__item"><img src="https://dcdn-us.mitiendanube.com/stores/005/620/305/products/camisa-negra-atras-0fa56157669597889417484580550268-1024-1024.png"></div>
+    </div>
+  </div>
+
+  <!-- Nueva sección de productos -->
+  <h2>Productos</h2>
+  <h3>Busos</h3>
+
+  <!-- Tarjeta Busos -->
+  <a href="busos.html" class="card">
+    <img src="https://viniciuz.com.co/cdn/shop/files/1_49515066-c821-44d4-99f2-51b1bf050cbe.png?v=1750870562&width=600" alt="Busos">
+    <h4>Ver más</h4>
+  </a>
+  <h3>Zapatos</h3>
+    <!-- Tarjeta Busos -->
+  <a href="busos.html" class="card">
+    <img src="https://png.pngtree.com/png-vector/20240830/ourmid/pngtree-pair-tennis-shoes-women-clipart-png-image_13678815.png" alt="Busos">
+    <h4>Ver más</h4>
+  </a>
+
+  <h3>Gorras</h3>
+    <!-- Tarjeta Busos -->
+  <a href="busos.html" class="card">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRv3lKRdEcl1n7AI44dzD9gxjTXygfTxTeTEg&s" alt="Busos">
+    <h4>Ver más</h4>
+  </a>
+
+    <h3>Carriel</h3>
+    <!-- Tarjeta Busos -->
+  <a href="busos.html" class="card">
+    <img src="https://down-co.img.susercontent.com/file/0548ceeb29b4b52245dd5965fca8308e" alt="Busos">
+    <h4>Ver más</h4>
+  </a>
+
+</body>
+</html>
+
